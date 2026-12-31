@@ -34,14 +34,14 @@ window.CONFIG = {
   // 6) Datos para Pago Móvil (se copian al pulsar "Copiar Pago Móvil").
   pagoMovil: {
     banco: 'BNC (0191)',       // Ej.: Banesco (0134), Mercantil (0105)
-    telefono: '0412-0971019',  // Teléfono asociado a la cuenta
+    telefono: '0424-5791021',  // Teléfono asociado a la cuenta
     ci: 'V-16.011.458'         // CI/RIF del titular
   },
 
   // 7) Enlace CSV publicado desde Google Sheets.
   //    Si está vacío, con placeholder o falla, la app usa
   //    automáticamente "./catalogo-burger-street-food.csv" para la demo.
-  SHEET_CSV_URL: '',
+  SHEET_CSV_URL: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSHa2jH51jgg6UEp6Wh62xNqRDKZQOLx28Pnbkas0vlBF26KNo40Dr3JiYvNz5uVnpUg2ir0ZLt0AP6/pub?gid=1750261383&single=true&output=csv',
 
   // 8) Límite de productos publicados desde el Google Sheet.
   //    Pon el número de tu plan (ej. 20). La app cuenta los productos del
