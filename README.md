@@ -29,12 +29,12 @@ Micro-aplicación web **estática** (un solo `index.html`) para ventas de comida
 
 ## Imágenes de referencia (carpeta `img/`)
 
-- `img/hamburguesa-especial.webp`
-- `img/perro-caliente-especial.webp`
-- `img/pepito-mixto.webp`
-- `img/club-house-papas.webp`
-- `img/salchipapa-especial.webp`
-- `img/tequenos-tartara.webp`
+- `img/hamburguesa-especial.webp` — Hamburguesa Especial ($6.50 / Combo con papas)
+- `img/perro-caliente-especial.webp` — Perro Caliente Especial con Todo ($2.50)
+- `img/pepito-mixto.webp` — Pepito Mixto (Carne y Pollo) ($7.50)
+- `img/club-house-papas.webp` — Club House con Papas Fritas ($8.00)
+- `img/salchipapa-especial.webp` — Salchipapa Especial / Picada Mixta ($6.00)
+- `img/tequenos-tartara.webp` — Ración de Tequeños con Salsa Tártara ($4.50)
 
 ## Configuración rápida (`config.js`)
 
