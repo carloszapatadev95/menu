@@ -1,0 +1,7 @@
+nombre,precio,categoria,imagen,activo,tasa,presentacion
+Hamburguesa Especial,5.00,Hamburguesas,img/hamburguesa-especial.webp,SI,, 
+Perro Caliente Especial,3.50,Perros,img/perro-caliente-especial.webp,SI,,
+Pepito Mixto,6.00,Pepitos,img/pepito-mixto.webp,SI,,
+Club House + Papas,7.50,Club House,img/club-house-papas.webp,SI,,
+Salchipapa Especial,4.50,Salchipapas,img/salchipapa-especial.webp,SI,,
+Tequeños con Tártara,3.00,Antojos,img/tequenos-tartara.webp,SI,,
