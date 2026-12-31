@@ -6,7 +6,7 @@
   <title>Burger & Street Food | Menú Digital</title>
 
   <meta name="description" content="Hamburguesas, perros, pepitos y antojos. Mira los precios actualizados a tasa BCV y pide directo por WhatsApp.">
-  <meta name="theme-color" content="#DC2626">
+  <meta name="theme-color" content="#141210">
   <link rel="icon" type="image/png" href="./assets/favicon-menu-digital-burger-street-food.png">
  <link rel="canonical" href="https://carloszapatadev95.github.io/menu/">
 
@@ -31,21 +31,30 @@
 <meta name="twitter:image" content="https://carloszapatadev95.github.io/menu/assets/tarjeta-comparte-menu-digital-burger-street-food.webp">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    /* Color principal configurable desde CONFIG.tema (config.js) */
+    /* Paleta "parrilla nocturna" configurable desde CONFIG.tema / CONFIG.cta (config.js) */
     :root {
-      --prim: #DC2626;                                   /* terracota / brasa */
-      --prim-dark: #B91C1C;
-      --prim-soft: color-mix(in srgb, var(--prim) 10%, #fff);
-      --prim-ink: color-mix(in srgb, var(--prim) 72%, #000);
-      --wa: #15803D;                                     /* verde fresco / WhatsApp */
+      --bg: #141210;                                     /* fondo general */
+      --panel: #1E1B18;                                  /* tarjetas y paneles */
+      --border: #332C26;                                 /* bordes */
+      --text: #F5F5F4;                                   /* texto principal */
+      --muted: #A8A29E;                                  /* texto secundario */
+      --prim: #F59E0B;                                   /* ámbar: precios, chips activos, foco */
+      --prim-dark: #D97706;
+      --prim-soft: color-mix(in srgb, var(--prim) 14%, transparent);
+      --prim-ink: var(--prim);
+      --cta: #DC2626;                                    /* rojo: + Agregar / Mesa N */
+      --cta-dark: #B91C1C;
+      --wa: #15803D;                                     /* verde WhatsApp / disponible */
       --wa-dark: #166534;
     }
     .brand-stripe {
       background: linear-gradient(90deg,
         var(--prim-dark) 0%,
         var(--prim) 55%,
-        color-mix(in srgb, var(--prim) 40%, #fff) 100%);
+        #FCD34D 100%);
     }
+    /* Evita cualquier franja o esqueleto residual bajo los filtros */
+    #categoryChips::after, #productsGrid::before { content: none !important; display: none !important; }
 
     button, a { -webkit-tap-highlight-color: transparent; }
     .line-clamp-2 {
@@ -402,28 +411,28 @@
     }
   </style>
 </head>
-<body class="bg-[#FAF7F2] text-[#292524] min-h-screen antialiased flex flex-col">
-  <div id="appScreen" class="screen-only mx-auto w-full max-w-md flex-1 bg-[#FAF7F2] shadow-xl md:max-w-6xl lg:max-w-7xl">
+<body class="bg-[var(--bg)] text-[var(--text)] min-h-screen antialiased flex flex-col">
+  <div id="appScreen" class="screen-only mx-auto w-full max-w-md flex-1 bg-[var(--bg)] shadow-xl md:max-w-6xl lg:max-w-7xl">
 
     <!-- Cabecera limpia y fija -->
-    <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-md">
+    <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[#1E1B18]/95 backdrop-blur-md">
       <div class="brand-stripe h-1 w-full" aria-hidden="true"></div>
       <div class="px-3 pt-2 pb-2 sm:px-4 sm:pt-2.5 sm:pb-2 md:px-6">
         <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
             <p class="text-[9px] font-bold uppercase tracking-[0.16em] text-[var(--prim)]">Menú Digital</p>
-            <h1 id="storeName" class="truncate text-lg font-extrabold leading-tight text-slate-900 sm:text-xl">Mi Tienda</h1>
-            <p id="storeSlogan" class="truncate text-[11px] font-medium text-slate-500 sm:text-xs">Hamburguesas, Perros, Pepitos y Antojos al Instante</p>
+            <h1 id="storeName" class="truncate text-lg font-extrabold leading-tight text-[var(--text)] sm:text-xl">Mi Tienda</h1>
+            <p id="storeSlogan" class="truncate text-[11px] font-medium text-[var(--muted)] sm:text-xs">Hamburguesas, Perros, Pepitos y Antojos al Instante</p>
           </div>
           <div class="flex shrink-0 items-center gap-1.5">
             <button id="btnCopyPM" type="button" aria-label="Copiar datos de Pago Móvil"
-              class="inline-flex h-8 items-center gap-1 rounded-lg bg-white px-2 text-[11px] font-bold text-slate-700 shadow-sm ring-1 ring-slate-200 transition hover:bg-slate-50 active:scale-95 sm:h-9 sm:px-2.5 sm:text-xs print:hidden">
+              class="inline-flex h-8 items-center gap-1 rounded-lg bg-[var(--panel)] px-2 text-[11px] font-bold text-[var(--text)] shadow-sm ring-1 ring-[var(--border)] transition hover:bg-[#2A2520] active:scale-95 sm:h-9 sm:px-2.5 sm:text-xs print:hidden">
               <span aria-hidden="true">📋</span>
               <span class="sm:hidden">Pago</span>
               <span class="hidden sm:inline">Copiar Pago Móvil</span>
             </button>
             <button id="btnDownloadCatalog" type="button" aria-label="Descargar menú en PDF"
-              class="inline-flex h-8 items-center gap-1 rounded-lg bg-white px-2 text-[11px] font-bold text-slate-700 shadow-sm ring-1 ring-slate-200 transition hover:bg-slate-50 active:scale-95 sm:h-9 sm:px-2.5 sm:text-xs print:hidden">
+              class="inline-flex h-8 items-center gap-1 rounded-lg bg-[var(--panel)] px-2 text-[11px] font-bold text-[var(--text)] shadow-sm ring-1 ring-[var(--border)] transition hover:bg-[#2A2520] active:scale-95 sm:h-9 sm:px-2.5 sm:text-xs print:hidden">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M5 20h14"/>
               </svg>
@@ -447,23 +456,23 @@
             <span class="h-1.5 w-1.5 rounded-full bg-[var(--wa)]"></span>
             BCV: <span id="rateValue">--</span>
           </span>
-          <span id="mesaBadge" class="hidden rounded-full bg-[var(--prim-soft)] px-1.5 py-0.5 text-[11px] font-bold text-[var(--prim-ink)]">Mesa</span>
-          <span id="rateSource" class="text-[10px] text-slate-500">Actualizando...</span>
-          <span id="countBadge" class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600">0 platos disponibles</span>
+          <span id="mesaBadge" class="hidden rounded-full bg-[var(--cta)] px-1.5 py-0.5 text-[11px] font-bold text-white">Mesa</span>
+          <span id="rateSource" class="text-[10px] text-[var(--muted)]">Actualizando...</span>
+          <span id="countBadge" class="rounded-full bg-[#2A2520] px-2 py-0.5 text-[10px] font-bold text-[var(--muted)]">0 platos disponibles</span>
         </div>
 
         <!-- Buscador -->
         <div class="mt-2 relative print:hidden">
-          <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+          <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted)]">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/>
             </svg>
           </span>
           <input id="searchInput" type="search" inputmode="search" autocomplete="off"
             placeholder="Buscar hamburguesa, perro, pepito..."
-            class="w-full rounded-xl border border-slate-200 bg-[#FAF7F2] py-2 pl-9 pr-9 text-sm font-medium text-slate-800 placeholder-slate-400 outline-none focus:border-[var(--prim)] focus:bg-white focus:ring-2 focus:ring-[var(--prim-soft)]">
+            class="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] py-2 pl-9 pr-9 text-sm font-medium text-[var(--text)] placeholder-[var(--muted)] outline-none focus:border-[var(--prim)] focus:bg-[#26221E] focus:ring-2 focus:ring-[var(--prim-soft)]">
           <button id="btnClearSearch" type="button" aria-label="Limpiar búsqueda"
-            class="absolute right-2 top-1/2 hidden h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full bg-slate-200 text-xs font-extrabold text-slate-600 transition hover:bg-slate-300 active:scale-90">
+            class="absolute right-2 top-1/2 hidden h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full bg-[#332C26] text-xs font-extrabold text-[var(--text)] transition hover:bg-[#443B33] active:scale-90">
             ✕
           </button>
         </div>
@@ -478,28 +487,28 @@
     <!-- Contenido -->
     <main class="px-4 pt-5 pb-6 md:px-6">
       <!-- Solo aparece si el Google Sheet supera el límite configurado -->
-      <div id="limitNotice" class="mb-4 hidden rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs font-semibold leading-snug text-amber-900">
+      <div id="limitNotice" class="mb-4 hidden rounded-2xl border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-4 py-3 text-xs font-semibold leading-snug text-[#FDE68A]">
         <span aria-hidden="true">📌</span> <span id="limitNoticeText"></span>
       </div>
 
       <div class="mb-4">
         <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--prim)]">Nuestra Carta</p>
         <div class="mt-0.5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-          <h2 class="text-lg font-extrabold text-[#292524]">Platos disponibles</h2>
-          <p id="resultsLabel" class="text-xs font-medium text-slate-500">Cargando catálogo...</p>
+          <h2 class="text-lg font-extrabold text-[var(--text)]">Platos disponibles</h2>
+          <p id="resultsLabel" class="text-xs font-medium text-[var(--muted)]">Cargando catálogo...</p>
         </div>
       </div>
 
-      <div id="productsGrid" class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+      <div id="productsGrid" class="grid grid-cols-2 items-stretch gap-3 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-6">
         <!-- Tarjetas generadas por JS -->
       </div>
 
       <!-- Solo aparece si una búsqueda/filtro no coincide (nunca en la demo inicial) -->
-      <div id="emptyState" class="hidden mt-6 rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-10 text-center">
+      <div id="emptyState" class="hidden mt-6 rounded-3xl border border-dashed border-[var(--border)] bg-[var(--panel)] px-6 py-10 text-center">
         <div class="text-4xl" aria-hidden="true">🔎</div>
-        <p class="mt-2 font-bold text-[#292524]">No encontramos ese plato</p>
-        <p class="mt-1 text-sm text-slate-500">Prueba con otra palabra o elige "Todos".</p>
-        <button id="btnResetFilters" type="button" class="mt-4 rounded-xl bg-[var(--prim)] px-4 py-2 text-sm font-bold text-white hover:bg-[var(--prim-dark)]">
+        <p class="mt-2 font-bold text-[var(--text)]">No encontramos ese plato</p>
+        <p class="mt-1 text-sm text-[var(--muted)]">Prueba con otra palabra o elige "Todos".</p>
+        <button id="btnResetFilters" type="button" class="mt-4 rounded-xl bg-[var(--cta)] px-4 py-2 text-sm font-bold text-white hover:bg-[var(--cta-dark)]">
           Ver todo el menú
         </button>
       </div>
@@ -507,54 +516,54 @@
     </main>
   </div>
 
-  <footer class="screen-only w-full border-t border-slate-200 bg-white">
+  <footer class="screen-only w-full border-t border-[var(--border)] bg-[var(--panel)]">
     <div class="mx-auto max-w-md px-4 py-4 text-center md:flex md:max-w-6xl md:items-center md:justify-between md:gap-4 md:px-6 md:text-left lg:max-w-7xl">
       <div>
-        <p id="footerStoreName" class="text-sm font-extrabold text-slate-900">Mi Tienda</p>
-        <p class="mt-0.5 text-xs font-medium text-slate-500">Pedidos por WhatsApp · Pago Móvil</p>
-        <p class="mt-1 text-[11px] text-slate-400">Precios en USD y Bs según tasa BCV.</p>
-        <p id="footerExtra" class="mt-1 hidden text-[11px] text-slate-400"></p>
+        <p id="footerStoreName" class="text-sm font-extrabold text-[var(--text)]">Mi Tienda</p>
+        <p class="mt-0.5 text-xs font-medium text-[var(--muted)]">Pedidos por WhatsApp · Pago Móvil</p>
+        <p class="mt-1 text-[11px] text-[var(--muted)]">Precios en USD y Bs según tasa BCV.</p>
+        <p id="footerExtra" class="mt-1 hidden text-[11px] text-[var(--muted)]"></p>
       </div>
-      <div class="mt-3 border-t border-slate-100 pt-3 md:mt-0 md:border-t-0 md:pt-0 md:text-right print:hidden">
-        <p class="text-[11px] text-slate-400">¿Quieres un menú así para tu negocio? <a href="https://wa.me/584245791021" target="_blank" rel="noopener" class="font-semibold text-[var(--prim)] underline decoration-[var(--prim-soft)] underline-offset-2 hover:text-[var(--prim-dark)]">Escríbeme</a></p>
+      <div class="mt-3 border-t border-[var(--border)] pt-3 md:mt-0 md:border-t-0 md:pt-0 md:text-right print:hidden">
+        <p class="text-[11px] text-[var(--muted)]">¿Quieres un menú así para tu negocio? <a href="https://wa.me/584245791021" target="_blank" rel="noopener" class="font-semibold text-[var(--prim)] underline decoration-[var(--prim-soft)] underline-offset-2 hover:text-[var(--prim-dark)]">Escríbeme</a></p>
       </div>
     </div>
   </footer>
 
     <!-- Barra / panel de selección -->
     <div id="cartBar" class="fixed bottom-0 left-1/2 z-50 hidden w-full max-w-md -translate-x-1/2 md:max-w-2xl lg:max-w-3xl">
-      <div class="mx-3 mb-2 flex max-h-[85dvh] flex-col rounded-3xl border border-slate-200 bg-white/95 p-2.5 shadow-[0_-6px_30px_rgba(15,23,42,0.15)] backdrop-blur-md">
+      <div class="mx-3 mb-2 flex max-h-[85dvh] flex-col rounded-3xl border border-[var(--border)] bg-[#1E1B18]/95 p-2.5 shadow-[0_-6px_30px_rgba(0,0,0,0.55)] backdrop-blur-md">
         <button id="btnToggleCart" type="button" class="flex w-full items-center justify-between gap-3 text-left" aria-expanded="false" aria-controls="cartPanel">
           <div class="min-w-0">
-            <p class="text-[11px] font-medium text-slate-500">
-              <span id="cartCount" class="font-extrabold text-slate-900">0</span> <span id="cartCountLabel">platos</span>
-              <span class="ml-1 text-slate-400">·</span>
+            <p class="text-[11px] font-medium text-[var(--muted)]">
+              <span id="cartCount" class="font-extrabold text-[var(--text)]">0</span> <span id="cartCountLabel">platos</span>
+              <span class="ml-1 text-[var(--muted)]">·</span>
               <span id="cartToggleLabel" class="ml-1 font-semibold text-[var(--prim)]">Ver selección</span>
             </p>
-            <p class="truncate text-base font-extrabold text-slate-900">
+            <p class="truncate text-base font-extrabold text-[var(--text)]">
               <span id="cartUsd">$0.00</span>
-              <span class="mx-1 font-normal text-slate-300">/</span>
+              <span class="mx-1 font-normal text-[#57534E]">/</span>
               <span id="cartBs" class="text-[var(--prim)]">Bs 0,00</span>
             </p>
           </div>
-          <span id="cartToggleIcon" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-500">
+          <span id="cartToggleIcon" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#2A2520] text-[var(--muted)]">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
           </span>
         </button>
 
-        <div id="cartPanel" class="mt-3 hidden min-h-0 flex-1 flex-col border-t border-slate-200 pt-3">
+        <div id="cartPanel" class="mt-3 hidden min-h-0 flex-1 flex-col border-t border-[var(--border)] pt-3">
           <div class="mb-2 space-y-2">
             <div class="min-w-0">
-              <span class="block text-[9px] font-bold uppercase tracking-wide text-slate-500">Entrega</span>
+              <span class="block text-[9px] font-bold uppercase tracking-wide text-[var(--muted)]">Entrega</span>
               <div id="deliveryOptions" class="mt-1 flex flex-wrap gap-1.5"></div>
               <select id="deliverySelect" class="hidden"></select>
             </div>
             <div class="min-w-0">
-              <span class="block text-[9px] font-bold uppercase tracking-wide text-slate-500">Pago</span>
+              <span class="block text-[9px] font-bold uppercase tracking-wide text-[var(--muted)]">Pago</span>
               <div id="paymentOptions" class="mt-1 flex flex-wrap gap-1.5">
-                <button type="button" data-pay="Pago Móvil" class="pay-btn rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-bold text-slate-700">Pago Móvil</button>
-                <button type="button" data-pay="Efectivo" class="pay-btn rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-bold text-slate-700">Efectivo</button>
-                <button type="button" data-pay="Transferencia" class="pay-btn rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-bold text-slate-700">Transferencia</button>
+                <button type="button" data-pay="Pago Móvil" class="pay-btn rounded-full border border-[var(--border)] bg-[var(--panel)] px-3 py-1.5 text-[11px] font-bold text-[var(--muted)]">Pago Móvil</button>
+                <button type="button" data-pay="Efectivo" class="pay-btn rounded-full border border-[var(--border)] bg-[var(--panel)] px-3 py-1.5 text-[11px] font-bold text-[var(--muted)]">Efectivo</button>
+                <button type="button" data-pay="Transferencia" class="pay-btn rounded-full border border-[var(--border)] bg-[var(--panel)] px-3 py-1.5 text-[11px] font-bold text-[var(--muted)]">Transferencia</button>
               </div>
               <select id="paymentSelect" class="hidden">
                 <option>Pago Móvil</option>
@@ -563,7 +572,7 @@
               </select>
             </div>
           </div>
-          <p class="mb-2 rounded-xl bg-[var(--prim-soft)] px-3 py-2 text-center text-[11px] font-semibold leading-snug text-[var(--prim-ink)] ring-1 ring-[var(--prim-soft)]">
+          <p class="mb-2 rounded-xl bg-[var(--prim-soft)] px-3 py-2 text-center text-[11px] font-semibold leading-snug text-[#FDE68A] ring-1 ring-[var(--prim)]/30">
             💳 Copia los datos de Pago Móvil · paga en tu app bancaria · envía el capture por WhatsApp.
           </p>
           <div id="cartItemsList" class="min-h-0 flex-1 space-y-2 overflow-y-auto pr-1">
@@ -571,7 +580,7 @@
           </div>
         </div>
 
-        <div id="cartOrderSection" class="mt-2 hidden border-t border-slate-200 pt-2">
+        <div id="cartOrderSection" class="mt-2 hidden border-t border-[var(--border)] pt-2">
           <button id="btnOrder" type="button"
             class="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--wa)] px-4 py-3.5 text-sm font-extrabold text-white shadow-sm hover:bg-[var(--wa-dark)] active:scale-95 transition">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -585,7 +594,7 @@
 
     <!-- Aviso verde -->
     <div id="toast" role="status" aria-live="polite"
-      class="fixed left-1/2 top-3 z-[60] max-w-[calc(100%-2rem)] rounded-2xl bg-[var(--prim)] px-5 py-3 text-center text-sm font-bold text-white shadow-lg">
+      class="fixed left-1/2 top-3 z-[60] max-w-[calc(100%-2rem)] rounded-2xl bg-[var(--prim)] px-5 py-3 text-center text-sm font-bold text-[#141210] shadow-lg">
       Listo
     </div>
 
@@ -642,7 +651,8 @@
       SHEET_CSV_URL: '',
       limiteProductos: 0,  // 0 = sin límite; >0 = tope de productos publicados
       // Campos opcionales (si no existen en config.js, el catálogo funciona igual):
-      tema: '#DC2626',      // 'rojo' | 'azul' | 'verde' | '#DC2626'
+      tema: 'parrilla-nocturna',
+      cta: '#DC2626',
       instagram: '',       // ej. '@czlubritech'
       direccion: '',       // ej. 'Av. Venezuela, Barquisimeto'
       metodosPago: ''      // ej. 'Efectivo · Pago Móvil · Transferencia' (string o array)
@@ -651,12 +661,21 @@
     CONFIG.pagoMovil = Object.assign({}, DEFAULT_CONFIG.pagoMovil, CONFIG.pagoMovil || {});
     const CATALOG_BASE_URL = 'https://carloszapatadev95.github.io/menu/';
 
-    // ---------- Tema (color principal configurable desde config.js) ----------
-    const THEME_PRESETS = { rojo: '#DC2626', terracota: '#DC2626', azul: '#1d4ed8', verde: '#059669' };
+    // ---------- Tema parrilla nocturna (configurable desde config.js) ----------
+    const THEME_PRESETS = {
+      'parrilla-nocturna': { prim: '#F59E0B', primDark: '#D97706', cta: '#DC2626' },
+      'ambar': { prim: '#F59E0B', primDark: '#D97706', cta: '#DC2626' },
+      'rojo': { prim: '#DC2626', primDark: '#B91C1C', cta: '#DC2626' }
+    };
     function applyTheme() {
       const raw = String(CONFIG.tema || '').trim().toLowerCase();
-      const color = THEME_PRESETS[raw] || (/^#[0-9a-f]{3,8}$/i.test(raw) ? raw : '');
-      if (color) document.documentElement.style.setProperty('--prim', color);
+      const preset = THEME_PRESETS[raw];
+      const accent = preset ? preset.prim : (/^#[0-9a-f]{3,8}$/i.test(raw) ? raw : '#F59E0B');
+      const cta = /^#[0-9a-f]{3,8}$/i.test(String(CONFIG.cta || '')) ? CONFIG.cta : (preset ? preset.cta : '#DC2626');
+      document.documentElement.style.setProperty('--prim', accent);
+      document.documentElement.style.setProperty('--prim-dark', preset ? preset.primDark : '#D97706');
+      document.documentElement.style.setProperty('--cta', cta);
+      document.documentElement.style.setProperty('--cta-dark', '#B91C1C');
     }
 
     // Los productos se cargan SIEMPRE desde el CSV publicado en CONFIG.SHEET_CSV_URL.
@@ -740,8 +759,8 @@
     function showToast(message, ok = true) {
       const toast = $('toast');
       toast.textContent = message;
-      toast.className = 'fixed left-1/2 top-3 z-[60] max-w-[calc(100%-2rem)] rounded-2xl px-5 py-3 text-center text-sm font-bold text-white shadow-lg transition-all duration-200 ' +
-        (ok ? 'bg-[var(--prim)]' : 'bg-slate-800') + ' is-visible';
+      toast.className = 'fixed left-1/2 top-3 z-[60] max-w-[calc(100%-2rem)] rounded-2xl px-5 py-3 text-center text-sm font-bold shadow-lg transition-all duration-200 ' +
+        (ok ? 'bg-[var(--prim)] text-[#141210]' : 'bg-[var(--cta)] text-white') + ' is-visible';
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         toast.classList.remove('is-visible');
@@ -1065,8 +1084,8 @@
         return '<button type="button" data-cat="' + escapeHTML(cat) + '" ' +
           'class="shrink-0 rounded-full px-3 py-1 text-[11px] font-bold transition-colors ' +
           (active
-            ? 'bg-[var(--prim)] text-white shadow-sm'
-            : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-[var(--prim-soft)] hover:text-[var(--prim-ink)]') + '">' +
+            ? 'bg-[var(--prim)] text-[#141210] shadow-sm'
+            : 'bg-[var(--panel)] text-[var(--muted)] ring-1 ring-[var(--border)] hover:bg-[var(--prim-soft)] hover:text-[var(--prim-ink)]') + '">' +
           escapeHTML(cat) + '</button>';
       }).join('');
     }
@@ -1092,7 +1111,7 @@
     function fallbackImage(name) {
       const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400">' +
         '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
-        '<stop offset="0%" stop-color="#FFFBEB"/><stop offset="100%" stop-color="#FDE68A"/>' +
+        '<stop offset="0%" stop-color="#1E1B18"/><stop offset="100%" stop-color="#332C26"/>' +
         '</linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/>' +
         '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" ' +
         'font-family="Arial,sans-serif" font-size="56">🍔</text></svg>';
@@ -1121,16 +1140,16 @@
         const bs = p.precio * state.rate;
         // Badges opcionales de la tarjeta (columnas envio / garantia / agotado).
         const envioBadge = p.envioGratuito
-          ? '<span class="absolute left-2 top-2 inline-flex items-center gap-0.5 rounded-md bg-[var(--prim)] px-1.5 py-0.5 text-[8.5px] font-extrabold uppercase tracking-wide text-white shadow-sm sm:text-[9px] print:hidden">🚚 Envío gratuito</span>'
+          ? '<span class="absolute left-2 top-2 inline-flex items-center gap-0.5 rounded-md bg-[var(--wa)] px-1.5 py-0.5 text-[8.5px] font-extrabold uppercase tracking-wide text-white shadow-sm sm:text-[9px] print:hidden">🚚 Envío gratuito</span>'
           : '';
         const garantiaBadge = p.garantia
-          ? '<span class="absolute right-2 top-2 rounded-md bg-amber-500 px-1.5 py-0.5 text-[8.5px] font-extrabold uppercase tracking-wide text-white shadow-sm sm:text-[9px] print:hidden">' + escapeHTML(p.garantia) + '</span>'
+          ? '<span class="absolute right-2 top-2 rounded-md bg-[var(--prim)] px-1.5 py-0.5 text-[8.5px] font-extrabold uppercase tracking-wide text-[#141210] shadow-sm sm:text-[9px] print:hidden">' + escapeHTML(p.garantia) + '</span>'
           : '';
         const agotadoBadge = p.agotado
           ? '<span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-md bg-red-600/95 px-2 py-1 text-[10px] font-extrabold uppercase tracking-widest text-white shadow-md print:hidden">Agotado</span>'
           : '';
         const qtyBadge = qty > 0
-          ? '<span class="absolute bottom-1.5 right-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--prim)] px-1 text-[10px] font-extrabold text-white shadow print:hidden">' + qty + '</span>'
+          ? '<span class="absolute bottom-1.5 right-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--cta)] px-1 text-[10px] font-extrabold text-white shadow print:hidden">' + qty + '</span>'
           : '';
         // Specs: columna "specs" (separada por |) o fallback con compatibilidad/marca/presentación.
         const specItems = (p.specs.length
@@ -1139,33 +1158,33 @@
         ).slice(0, 3);
         const specsList = specItems.length
           ? '<ul class="space-y-0.5">' + specItems.map(s =>
-              '<li class="flex items-start gap-1 text-[10px] leading-snug text-slate-500 sm:text-[10.5px]">' +
+              '<li class="flex items-start gap-1 text-[10px] leading-snug text-[var(--muted)] sm:text-[10.5px]">' +
               '<span class="text-[var(--prim)]" aria-hidden="true">•</span>' +
               '<span class="min-w-0 truncate">' + escapeHTML(s) + '</span></li>'
             ).join('') + '</ul>'
           : '';
         const action = p.agotado
           ? '<button type="button" disabled ' +
-            'class="mt-2 flex h-10 w-full cursor-not-allowed items-center justify-center rounded-xl bg-slate-200 text-xs font-extrabold uppercase tracking-wide text-slate-400 sm:text-sm print:hidden">Agotado</button>'
+            'class="mt-2 flex h-10 w-full cursor-not-allowed items-center justify-center rounded-xl bg-[#332C26] text-xs font-extrabold uppercase tracking-wide text-[var(--muted)] sm:text-sm print:hidden">Agotado</button>'
           : qty === 0
           ? '<button type="button" data-action="add" data-id="' + escapeHTML(p.id) + '" ' +
-            'class="mt-2 flex h-10 w-full items-center justify-center rounded-xl bg-[var(--prim)] text-xs font-extrabold text-white shadow-sm transition hover:bg-[var(--prim-dark)] active:scale-95 sm:text-sm print:hidden">+ Agregar</button>'
-          : '<div class="mt-2 flex h-10 items-center justify-between gap-1 rounded-xl bg-[var(--prim-soft)] p-1 ring-1 ring-[var(--prim-soft)] print:hidden">' +
+            'class="mt-2 flex h-10 w-full items-center justify-center rounded-xl bg-[var(--cta)] text-xs font-extrabold text-white shadow-sm transition hover:bg-[var(--cta-dark)] active:scale-95 sm:text-sm print:hidden">+ Agregar</button>'
+          : '<div class="mt-2 flex h-10 items-center justify-between gap-1 rounded-xl bg-[var(--prim-soft)] p-1 ring-1 ring-[var(--prim)]/30 print:hidden">' +
             '<button type="button" data-action="minus" data-id="' + escapeHTML(p.id) + '" aria-label="Quitar uno" ' +
-            'class="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-lg font-extrabold text-[var(--prim-ink)] shadow-sm hover:bg-[var(--prim-soft)]">−</button>' +
+            'class="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--panel)] text-lg font-extrabold text-[var(--text)] shadow-sm hover:bg-[#2A2520]">−</button>' +
             '<span class="truncate text-xs font-extrabold text-[var(--prim-ink)] sm:text-sm">' + qty + (qty === 1 ? ' elegido' : ' elegidos') + '</span>' +
             '<button type="button" data-action="plus" data-id="' + escapeHTML(p.id) + '" aria-label="Agregar uno" ' +
-            'class="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--prim)] text-lg font-extrabold text-white shadow-sm hover:bg-[var(--prim-dark)]">+</button>' +
+            'class="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--cta)] text-lg font-extrabold text-white shadow-sm hover:bg-[var(--cta-dark)]">+</button>' +
             '</div>';
         // Precio protagonista en USD BCV + equivalente en Bs (tasa BCV en vivo).
         const priceBlock = '<div class="flex items-baseline gap-1">' +
           '<p class="text-lg font-extrabold leading-none text-[var(--prim)] sm:text-xl">' + formatUSD(p.precio) + '</p>' +
           '<span class="text-[9px] font-extrabold uppercase tracking-wider text-[var(--prim)]">BCV</span>' +
           '</div>' +
-          '<p class="mt-1 text-[11px] font-semibold leading-none text-slate-500">' + formatBs(bs) + '</p>';
+          '<p class="mt-1 text-[11px] font-semibold leading-none text-[var(--muted)]">' + formatBs(bs) + '</p>';
 
-        return '<article class="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-[#E7E5E4] transition-shadow hover:shadow-md sm:rounded-3xl">' +
-          '<div class="relative aspect-square lg:aspect-[5/5] shrink-0 overflow-hidden border-b border-slate-100 bg-slate-50/60">' +
+        return '<article class="flex h-full flex-col overflow-hidden rounded-2xl bg-[var(--panel)] shadow-sm ring-1 ring-[var(--border)] transition-shadow hover:shadow-md sm:rounded-3xl">' +
+          '<div class="relative aspect-square shrink-0 overflow-hidden border-b border-[var(--border)] bg-[var(--bg)]">' +
           '<img src="' + escapeHTML(img) + '" alt="' + escapeHTML(p.nombre) + '" loading="lazy" ' +
           'class="h-full w-full object-cover object-center" ' +
           'onerror="this.onerror=null;this.src=\'' + escapeHTML(fallbackImage(p.nombre)) + '\'">' +
@@ -1174,7 +1193,7 @@
           '<div class="flex flex-1 flex-col gap-1 p-2.5 sm:gap-1.5 sm:p-4">' +
           '<span class="block text-[9px] font-bold uppercase leading-none tracking-wide text-[var(--prim)] sm:text-[10px]">' + escapeHTML(p.categoria) + '</span>' +
           priceBlock +
-          '<h3 class="line-clamp-2 text-[13px] font-extrabold leading-tight text-slate-900">' +
+          '<h3 class="line-clamp-2 text-[13px] font-extrabold leading-tight text-[var(--text)]">' +
             escapeHTML(p.nombre).replace(/([A-Za-z0-9])-([A-Za-z0-9])/g, '$1\u2011$2') + '</h3>' +
           specsList +
           '<div class="mt-auto">' + action + '</div>' +
@@ -1187,7 +1206,7 @@
       if (!list) return;
       const items = Object.values(state.cart);
       if (!items.length) {
-        list.innerHTML = '<p class="py-3 text-center text-sm text-slate-500">Aún no has elegido platos.</p>';
+        list.innerHTML = '<p class="py-3 text-center text-sm text-[var(--muted)]">Aún no has elegido platos.</p>';
         return;
       }
       list.innerHTML = items.map(it => {
@@ -1195,16 +1214,16 @@
         const subUsd = p.precio * it.qty;
         const subBs = subUsd * state.rate;
         const extra = [p.sku !== p.nombre ? p.sku : '', p.marca, shortPresentation(p.presentacion)].filter(Boolean).join(' · ');
-        return '<div class="flex items-center gap-2 rounded-2xl bg-slate-50 p-2 ring-1 ring-slate-200">' +
+        return '<div class="flex items-center gap-2 rounded-2xl bg-[var(--bg)] p-2 ring-1 ring-[var(--border)]">' +
           '<div class="min-w-0 flex-1">' +
-            '<p class="truncate text-sm font-bold text-slate-900">' + escapeHTML(p.nombre) + '</p>' +
-            (extra ? '<p class="truncate text-[11px] text-slate-500">' + escapeHTML(extra) + '</p>' : '') +
-            '<p class="mt-0.5 text-[11px] font-semibold text-slate-600">' + formatUSD(subUsd) + ' <span class="text-slate-300">/</span> <span class="text-[var(--prim)]">' + formatBs(subBs) + '</span></p>' +
+            '<p class="truncate text-sm font-bold text-[var(--text)]">' + escapeHTML(p.nombre) + '</p>' +
+            (extra ? '<p class="truncate text-[11px] text-[var(--muted)]">' + escapeHTML(extra) + '</p>' : '') +
+            '<p class="mt-0.5 text-[11px] font-semibold text-[var(--muted)]">' + formatUSD(subUsd) + ' <span class="text-[#57534E]">/</span> <span class="text-[var(--prim)]">' + formatBs(subBs) + '</span></p>' +
           '</div>' +
-          '<div class="flex shrink-0 items-center gap-1.5 rounded-xl bg-white p-1 ring-1 ring-slate-200">' +
-            '<button type="button" data-cart-action="minus" data-id="' + escapeHTML(p.id) + '" aria-label="Quitar uno" class="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-base font-extrabold text-slate-700 hover:bg-slate-200">−</button>' +
-            '<span class="w-5 text-center text-sm font-extrabold text-slate-900">' + it.qty + '</span>' +
-            '<button type="button" data-cart-action="plus" data-id="' + escapeHTML(p.id) + '" aria-label="Agregar uno" class="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--prim)] text-base font-extrabold text-white hover:bg-[var(--prim-dark)]">+</button>' +
+          '<div class="flex shrink-0 items-center gap-1.5 rounded-xl bg-[var(--panel)] p-1 ring-1 ring-[var(--border)]">' +
+            '<button type="button" data-cart-action="minus" data-id="' + escapeHTML(p.id) + '" aria-label="Quitar uno" class="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--panel)] text-base font-extrabold text-[var(--text)] hover:bg-[#3A332C]">−</button>' +
+            '<span class="w-5 text-center text-sm font-extrabold text-[var(--text)]">' + it.qty + '</span>' +
+            '<button type="button" data-cart-action="plus" data-id="' + escapeHTML(p.id) + '" aria-label="Agregar uno" class="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--cta)] text-base font-extrabold text-white hover:bg-[var(--cta-dark)]">+</button>' +
           '</div>' +
         '</div>';
       }).join('');
@@ -1365,7 +1384,7 @@
       wrap.innerHTML = options.map(o => {
         const active = o === chosen;
         return '<button type="button" data-delivery="' + escapeHTML(o) + '" class="delivery-btn rounded-full border px-3 py-1.5 text-[11px] font-bold transition ' +
-          (active ? 'border-[var(--prim)] bg-[var(--prim)] text-white shadow-sm' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50') + '">' +
+          (active ? 'border-[var(--cta)] bg-[var(--cta)] text-white shadow-sm' : 'border-[var(--border)] bg-[var(--panel)] text-[var(--muted)] hover:bg-[#2A2520] hover:text-[var(--text)]') + '">' +
           escapeHTML(o) + '</button>';
       }).join('');
     }
@@ -1376,7 +1395,7 @@
       document.querySelectorAll('[data-pay]').forEach(btn => {
         const active = btn.getAttribute('data-pay') === state.pago;
         btn.className = 'pay-btn rounded-full border px-3 py-1.5 text-[11px] font-bold transition ' +
-          (active ? 'border-[var(--prim)] bg-[var(--prim)] text-white shadow-sm' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50');
+          (active ? 'border-[var(--prim)] bg-[var(--prim)] text-[#141210] shadow-sm' : 'border-[var(--border)] bg-[var(--panel)] text-[var(--muted)] hover:bg-[#2A2520] hover:text-[var(--text)]');
       });
     }
 

@@ -27,9 +27,12 @@ window.CONFIG = {
   //    Solo pon un número si quieres fijar una tasa manualmente.
   tasaPorDefecto: 0,
 
-  // 5) Color principal del menú (header, botones, chips y precios).
-  //    Usa 'rojo', 'terracota', 'azul', 'verde' o un hex como '#DC2626'.
-  tema: '#DC2626',
+  // 5) Tema "parrilla nocturna" (fondo #141210, paneles #1E1B18, ámbar #F59E0B).
+  //    Usa 'parrilla-nocturna' o un hex para el acento (precios, chips activos, foco).
+  tema: 'parrilla-nocturna',
+
+  // 5b) Color del CTA principal (+ Agregar / Mesa N). Por defecto rojo #DC2626.
+  cta: '#DC2626',
 
   // 6) Datos para Pago Móvil (se copian al pulsar "Copiar Pago Móvil").
   pagoMovil: {
