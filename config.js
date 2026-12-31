@@ -38,9 +38,7 @@ window.CONFIG = {
     ci: 'V-16.011.458'         // CI/RIF del titular
   },
 
-  // 7) Enlace CSV publicado desde Google Sheets.
-  //    Si está vacío, con placeholder o falla, la app usa
-  //    automáticamente "./catalogo-burger-street-food.csv" para la demo.
+  // 7) Enlace CSV publicado desde Google Sheets (obligatorio).
   SHEET_CSV_URL: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSHa2jH51jgg6UEp6Wh62xNqRDKZQOLx28Pnbkas0vlBF26KNo40Dr3JiYvNz5uVnpUg2ir0ZLt0AP6/pub?gid=1750261383&single=true&output=csv',
 
   // 8) Límite de productos publicados desde el Google Sheet.
