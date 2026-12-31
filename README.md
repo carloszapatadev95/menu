@@ -42,7 +42,7 @@ Micro-aplicación web **estática** (un solo `index.html`) para ventas de comida
 window.CONFIG = {
   nombre: 'Burger & Street Food',
   eslogan: 'Hamburguesas, Perros, Pepitos y Antojos al Instante',
-  whatsapp: '584120971019', // SIN + ni espacios
+  whatsapp: '584245791021', // SIN + ni espacios
   tasaPorDefecto: 0,        // 0 = tasa BCV automática / CSV
   tema: '#DC2626',
   pagoMovil: { banco: '...', telefono: '...', ci: '...' },

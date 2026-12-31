@@ -1649,14 +1649,9 @@
       }
     }
 
-    // Formatea el WhatsApp de config.js para mostrarlo legible (584245791021 -> 0424-5791021).
+    // Muestra el WhatsApp tal como está configurado en formato internacional (584245791021).
     function prettyWhatsApp() {
-      const digits = phoneNumber();
-      if (/^58\d{10}$/.test(digits)) {
-        const local = '0' + digits.slice(2);
-        return local.slice(0, 4) + '-' + local.slice(4);
-      }
-      return digits || (CONFIG.pagoMovil && CONFIG.pagoMovil.telefono) || '—';
+      return phoneNumber() || (CONFIG.pagoMovil && CONFIG.pagoMovil.telefono) || '—';
     }
 
     function renderPrintMeta() {
