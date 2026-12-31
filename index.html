@@ -660,7 +660,7 @@
     }
 
     // Los productos se cargan SIEMPRE desde un CSV:
-    // CONFIG.SHEET_CSV_URL si está configurado, si no ./ejemplo-catalogo.csv.
+    // CONFIG.SHEET_CSV_URL si está configurado, si no ./catalogo-burger-street-food.csv.
 
     const RATE_CACHE_KEY = 'catalogo_bcv_rate_v1';
     const CART_CACHE_KEY = 'burger_cart_v1';
@@ -1586,7 +1586,7 @@
         items = [];
       }
       if (!items.length) {
-        try { items = await fetchCSV('./ejemplo-catalogo.csv'); } catch (_) {}
+        try { items = await fetchCSV('./catalogo-burger-street-food.csv'); } catch (_) {}
       }
 
       const limite = getLimiteProductos();

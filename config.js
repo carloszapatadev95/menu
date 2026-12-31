@@ -40,7 +40,7 @@ window.CONFIG = {
 
   // 7) Enlace CSV publicado desde Google Sheets.
   //    Si está vacío, con placeholder o falla, la app usa
-  //    automáticamente "./ejemplo-catalogo.csv" para la demo.
+  //    automáticamente "./catalogo-burger-street-food.csv" para la demo.
   SHEET_CSV_URL: '',
 
   // 8) Límite de productos publicados desde el Google Sheet.
